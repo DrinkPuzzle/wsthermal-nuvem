@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Nuvem · ISSO</title>
+<style>
+  @font-face { font-family: Adv; font-weight: 400; src: url(data:font/woff2;base64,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) format('woff2'); }
+  @font-face { font-family: Adv; font-weight: 700; src: url(data:font/woff2;base64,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) format('woff2'); }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #dev { position: fixed; inset: 0; background: #000; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+  #area { position: absolute; overflow: hidden; background: #000; visibility: hidden; }
+  #rgb { position: absolute; display: none; max-width: none; }
+  #th { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  #ov { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  /* Wi-Fi screen (only in the app): same look as the display's list screens, sizes in display units (--u) */
+  #wf { position: fixed; inset: 0; background: #fff; display: none; flex-direction: column; font-family: Adv, sans-serif;
+        font-size: calc(16 * var(--u)); color: #1a1a1a; z-index: 5; }
+  #wf.on { display: flex; }
+  #wf .hd { height: calc(40 * var(--u)); background: #175796; color: #fff; flex: none; }
+  #wf .col { width: min(100%, calc(440 * var(--u))); margin: 0 auto; box-sizing: border-box; }
+  #wf .hd .col { display: flex; align-items: center; height: 100%; padding: 0 calc(12 * var(--u)); gap: calc(12 * var(--u)); }
+  #wf .hd b { font-size: calc(24 * var(--u)); }
+  #wf .hd span { font-size: calc(16 * var(--u)); opacity: .85; }
+  #wf .bd { flex: 1; overflow-y: auto; }
+  #wf .row { display: flex; align-items: center; justify-content: space-between; min-height: calc(44 * var(--u));
+             margin: 0 calc(10 * var(--u)); padding: 0 calc(8 * var(--u)); border-top: 1px solid #d9d9d9; cursor: pointer; gap: calc(10 * var(--u)); }
+  #wf .row:first-child { border-top: 0; }
+  #wf .row b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #wf .row i { font-style: normal; color: #8c8c8c; white-space: nowrap; }
+  #wf .row.sel { background: #175796; color: #fff; border-radius: 0; }
+  #wf .row.sel i { color: #fff; }
+  #wf .row.cur { cursor: default; }
+  #wf .pw { display: flex; gap: calc(8 * var(--u)); margin: calc(6 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)); }
+  #wf input { flex: 1; min-width: 0; font: inherit; padding: calc(8 * var(--u)); border: 2px solid #175796; border-radius: 0; }
+  #wf button { font: inherit; font-weight: 700; padding: 0 calc(14 * var(--u)); border: 0; background: #175796; color: #fff; cursor: pointer; }
+  #wf .msg { margin: calc(10 * var(--u)) calc(18 * var(--u)); color: #8c8c8c; }
+  #wf .msg.ok { color: #1a1a1a; }
+  #wf .msg.err { color: #eb4d3d; }
+  #wf .ft { height: calc(22 * var(--u)); background: #f0f0f0; color: #8c8c8c; flex: none; display: flex; align-items: center; justify-content: center; }
+  #net { position: fixed; left: 8px; bottom: 6px; color: #8c8c8c; font: 12px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="dev">
+  <div id="area"><img id="rgb" alt=""><canvas id="th" width="480" height="372"></canvas></div>
+  <canvas id="ov"></canvas>
+</div>
+<div id="net"></div>
+<div id="wf">
+  <div class="hd"><div class="col"><b>ISSO</b><span>Wi-Fi</span></div></div>
+  <div class="bd"><div class="col" id="wfl"></div></div>
+  <div class="ft" id="wff">toque numa rede</div>
+</div>
+
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+/* ---- cloud transport: the app's fetch() answered from MQTT */
+const NV = { cli: null, base: '', ui: null, status: null, ia: null, streams: new Set(), last: 0 };
+const realFetch = window.fetch.bind(window);
+function nvRec(type, u8) {
+  const n = u8.length, r = new Uint8Array(5 + n);
+  r[0] = type; r[1] = n & 255; r[2] = n >> 8 & 255; r[3] = n >> 16 & 255; r[4] = n >>> 24; r.set(u8, 5);
+  for (const c of NV.streams) { try { c.enqueue(r); } catch (e) { NV.streams.delete(c); } }
+}
+function nvPub(m) { if (NV.cli && NV.base) NV.cli.publish(NV.base + '/cmd', m, { qos: 0 }); }
+window.fetch = async (url, opt = {}) => {
+  url = String(url);
+  const json = s => new Response(s, { status: 200, headers: { 'Content-Type': 'application/json' } });
+  if (url.includes(':81/vivo')) {
+    if (!NV.base) return new Response(null, { status: 503 });
+    let ctl;
+    const rs = new ReadableStream({ start(c) { ctl = c; NV.streams.add(c); }, cancel() { NV.streams.delete(ctl); } });
+    if (opt.signal) opt.signal.addEventListener('abort', () => { NV.streams.delete(ctl); try { ctl.close(); } catch (e) {} });
+    nvPub('ver');
+    return new Response(rs, { status: 200 });
+  }
+  if (url.startsWith('/ui')) { if (!NV.ui) throw new Error('sem dados'); return json(NV.ui); }
+  if (url.startsWith('/status')) { if (!NV.status) throw new Error('sem dados'); return json(NV.status); }
+  if (url.startsWith('/ia')) return json(NV.ia || '{"hora":-1,"agora":0,"componentes":[]}');
+  if (url.startsWith('/toque')) {
+    const q = new URLSearchParams(url.split('?')[1] || '');
+    if (q.get('c')) nvPub('botao ' + q.get('c'));
+    else if (q.get('x') !== null) nvPub('toque ' + (q.get('x') | 0) + ' ' + (q.get('y') | 0));
+    return new Response(null, { status: 204 });
+  }
+  if (url.startsWith('/termo')) return new Response(null, { status: 204 });
+  if (url.startsWith('/redes')) return json('[]');
+  if (url.startsWith('/wifi')) return new Response(null, { status: 403 });
+  return realFetch(url, opt);
+};
+setInterval(() => { if (!document.hidden) nvPub('ver'); }, 2500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) nvPub('ver'); });
+
+function nvConnect(host, user, pass) {
+  const st = document.getElementById('nvst');
+  st.textContent = 'conectando…';
+  if (NV.cli) NV.cli.end(true);
+  const c = mqtt.connect('wss://' + host + ':8884/mqtt', {
+    username: user, password: pass, clientId: 'pagina-' + Math.random().toString(16).slice(2, 10),
+    reconnectPeriod: 3000, connectTimeout: 15000, clean: true });
+  NV.cli = c;
+  c.on('connect', () => { st.textContent = 'conectado, procurando a câmera…'; c.subscribe('wsthermal/+/online'); if (NV.base) nvSub(); });
+  c.on('error', e => { st.textContent = 'erro: ' + (e && e.message || e); });
+  c.on('close', () => { if (NV.base) nvBadge('reconectando…'); });
+  c.on('message', (t, p) => {
+    NV.last = Date.now();
+    if (t.endsWith('/online')) {
+      const b = t.slice(0, -7);
+      if (String.fromCharCode(...p) === '1' && !NV.base) {
+        NV.base = b; nvSub();
+        document.getElementById('nvlog').style.display = 'none';
+        nvBadge('');
+      }
+      if (b === NV.base && String.fromCharCode(...p) === '0') nvBadge('câmera desligada da nuvem');
+      return;
+    }
+    if (!t.startsWith(NV.base + '/')) return;
+    const k = t.slice(NV.base.length + 1);
+    if (k === 'termica') nvRec(84, p);
+    else if (k === 'foto') nvRec(74, p);
+    else if (k === 'ui') NV.ui = new TextDecoder().decode(p);
+    else if (k === 'status') NV.status = new TextDecoder().decode(p);
+    else if (k === 'ia') NV.ia = new TextDecoder().decode(p);
+  });
+}
+function nvSub() { ['ui', 'status', 'ia', 'termica', 'foto'].forEach(k => NV.cli.subscribe(NV.base + '/' + k, { qos: 0 })); nvPub('ver'); }
+function nvBadge(t) { const b = document.getElementById('nvb'); b.textContent = t; b.style.display = t ? 'block' : 'none'; }
+setInterval(() => { if (NV.base && NV.last && Date.now() - NV.last > 8000) nvBadge('sem notícias da câmera há ' + Math.round((Date.now() - NV.last) / 1000) + ' s'); else if (NV.base && NV.last) nvBadge(''); }, 1000);
+</script>
+<script>
+'use strict';
+/* The display's own interface (main/ui.c, main/display.c), drawn in its 240 x 240 units
+ * at whatever size this page has: same colours, font (TeX Gyre Adventor) and places. */
+const S = 240, BAR_H = 27, IMG_H = 186, HEAD_H = 40, MROW_H = 36, ROW_H = 44;
+const BLUE = '#175796', TEXT = '#1a1a1a', GREY = '#8c8c8c', LINE = '#d9d9d9', FOOT = '#f0f0f0';
+const OK = '#2ecc71', WARN = '#f3b028', FAIL = '#eb4d3d', BARGREY = '#aaaaaa';
+const F = { r16: ['400 16px Adv', 12], b16: ['700 16px Adv', 12], b24: ['700 24px Adv', 18], b11: ['700 11px Adv', 9] };
+const STOPS = [[0, 0x0c, 0x04, 0x38], [.15, 0x3e, 0x10, 0x8e], [.33, 0x8e, 0x1c, 0xb4], [.50, 0xcf, 0x2a, 0xa4],
+               [.64, 0xef, 0x50, 0x5a], [.78, 0xf9, 0x93, 0x22], [.91, 0xfd, 0xd2, 0x4a], [1, 0xff, 0xfa, 0xd8]];
+const $ = id => document.getElementById(id);
+const dev = $('dev'), area = $('area'), rgb = $('rgb'), thc = $('th'), ov = $('ov'), net = $('net');
+const g = ov.getContext('2d'), tg = thc.getContext('2d');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* Ironbow, as makeLut() */
+const LUT = new Uint8Array(256 * 3);
+for (let i = 0; i < 256; i++) {
+  const t = i / 255; let k = 0;
+  while (k < 6 && t > STOPS[k + 1][0]) k++;
+  const a = STOPS[k], b = STOPS[k + 1], u = (t - a[0]) / (b[0] - a[0]);
+  for (let c = 0; c < 3; c++) LUT[i * 3 + c] = Math.round(a[c + 1] + (b[c + 1] - a[c + 1]) * u);
+}
+
+let ui = null, nums = null, cal = [1, 1, -1, 11, 20], dirty = true;
+
+/* ---------------------------------------------------------------- size: the whole window, laid out for it
+ * U = CSS pixels per display unit. A phone gets the display's width across its screen; a
+ * tablet or PC gets a capped size, and the room left over goes to taller rows and a
+ * bigger picture instead of black borders. W x H = the window in display units. */
+let unit = 1, U = 1, W = S, H = S, hit = null;
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  U = Math.max(0.9, Math.min(w / 360, h / 420, 1.5));   /* PC / laptop: text ~24 px at most */
+  W = w / U; H = h / U;
+  const dpr = devicePixelRatio || 1;
+  ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr);
+  unit = U * dpr;
+  document.documentElement.style.setProperty('--u', U + 'px');
+  dirty = true;
+  placeArea();
+}
+addEventListener('resize', fit);
+
+/* the picture keeps the display's 240:186 (80:62), as big as fits between its two bars */
+function viewBox() {
+  const ih = Math.min(H - 2 * BAR_H, W * IMG_H / S, 330), iw = ih * S / IMG_H;   /* at most ~500 px tall on a PC */
+  return { ix: (W - iw) / 2, iy: (H - ih) / 2, iw, ih };
+}
+function placeArea() {
+  const b = viewBox();
+  Object.assign(area.style, { left: b.ix * U + 'px', top: b.iy * U + 'px', width: b.iw * U + 'px', height: b.ih * U + 'px' });
+  placeRgb();
+}
+/* list screens: a column (the display's width on a phone, wider on a PC), rows stretched to the height */
+const FOOT_H = 22;
+function listBox(devRow, n) {
+  const cw = Math.min(W, 440), cx = (W - cw) / 2;
+  const rh = Math.max(devRow, Math.min(devRow * 1.5, (H - HEAD_H - FOOT_H) / n));
+  hit = { y0: HEAD_H, rh, n, devRow };
+  return { cx, cw, rh };
+}
+
+/* ---------------------------------------------------------------- drawing, in screen units */
+function fill(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+function disc(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x + .5, y + .5, r + .5, 0, 7); g.fill(); }
+function tw(f, s) { g.font = F[f][0]; return g.measureText(s).width; }
+function text(f, x, y, s, c) { g.font = F[f][0]; g.fillStyle = c; g.textBaseline = 'alphabetic'; g.fillText(s, x, y + F[f][1]); }
+const fmt = (t, u) => t.toFixed(1).replace('.', ',') + u;
+
+function battery(R) {
+  const x = R - 12 - 34 - 2, y = (HEAD_H - 16) / 2;
+  fill(x, y, 34, 16, '#fff'); fill(x + 1, y + 1, 32, 14, BLUE); fill(x + 34, y + 4, 2, 8, '#fff');
+  if (ui.bat >= 0) {
+    const p = ui.bat; let w = Math.floor(30 * p / 100); if (p > 0 && w < 1) w = 1;
+    fill(x + 2, y + 2, w, 12, p < 20 ? FAIL : p < 50 ? WARN : OK);
+    const t = p + '%'; g.font = F.b11[0]; const m = g.measureText(t);
+    const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, inkH = m.actualBoundingBoxAscent;
+    g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+    g.fillText(t, x + (34 - inkW) / 2 + m.actualBoundingBoxLeft, y + (16 + inkH) / 2);
+  }
+}
+function status(R) {
+  battery(R);
+  const RX = R - 12 - 34 - 2 - 24, LX = RX - 22;
+  if (ui.light) {                                   /* light on: a lit bulb */
+    const cx = LX, cy = HEAD_H / 2 - 2;
+    disc(cx, cy, 5, '#fff'); fill(cx - 2, cy + 6, 5, 2, '#fff'); fill(cx - 1, cy + 9, 3, 1, '#fff');
+    fill(cx, cy - 10, 1, 3, '#fff'); fill(cx - 10, cy, 3, 1, '#fff'); fill(cx + 8, cy, 3, 1, '#fff');
+    for (let k = 0; k < 2; k++) { fill(cx - 7 + k, cy - 7 + k, 1, 1, '#fff'); fill(cx + 7 - k, cy - 7 + k, 1, 1, '#fff'); }
+  }
+  if (ui.relay) {                                   /* relay on: green dot with a small R */
+    disc(RX, HEAD_H / 2, 5, OK);
+    g.font = F.b11[0]; const m = g.measureText('R');
+    g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+    g.fillText('R', RX + 8, (HEAD_H + m.actualBoundingBoxAscent) / 2);
+  }
+}
+/* the blue bar across the whole window; its contents line up with the column */
+let wifiBtn = null, staSsid = '';                               /* the app's own Wi-Fi button, in the menu's header */
+function wifiIcon(x, y) {                          /* three arcs and a dot, white */
+  g.strokeStyle = '#fff'; g.lineWidth = 2; g.lineCap = 'round';
+  for (const r of [4, 8, 12]) { g.beginPath(); g.arc(x, y, r, -Math.PI * .75, -Math.PI * .25); g.stroke(); }
+  disc(x - .5, y - .5, 1.5, '#fff');
+}
+function header(c, wifi) {
+  fill(0, 0, W, HEAD_H, BLUE); text('b24', c.cx + 12, 6, 'ISSO', '#fff'); status(c.cx + c.cw);
+  wifiBtn = null;
+  if (wifi) {
+    const x = c.cx + 12 + tw('b24', 'ISSO') + 26;
+    wifiIcon(x, 28);
+    wifiBtn = { x0: x - 16, x1: x + 16, y0: 0, y1: HEAD_H };
+  }
+}
+function footer(hint) { fill(0, H - FOOT_H, W, FOOT_H, FOOT); text('r16', (W - tw('r16', hint)) / 2, H - FOOT_H + 3, hint, GREY); }
+
+function drawMenu() {
+  fill(0, 0, W, H, '#fff');
+  const c = listBox(MROW_H, 6), R = c.cx + c.cw;    /* the display's 5 rows + the app's own Wi-Fi row */
+  header(c);
+  ['RGB', 'Térmica', 'Fusão', 'Relé', 'Luz', 'Wi-Fi'].forEach((it, i) => {
+    const y = HEAD_H + i * c.rh, sel = i === ui.sel, ty = y + (c.rh - 20) / 2;
+    if (i > 0) fill(c.cx + 10, y, c.cw - 20, 1, LINE);
+    if (sel) fill(c.cx + 6, y + 3, c.cw - 12, c.rh - 5, BLUE);
+    text('b16', c.cx + 18, ty, it, sel ? '#fff' : TEXT);
+    let v = '';
+    if (i === 3) v = (ui.rmode ? 'auto · ' : '') + (ui.want >= 0 ? '…' : ui.relay ? 'ligado' : 'desligado');
+    if (i === 4) v = ui.light ? 'ligada' : 'desligada';
+    if (i === 5) v = staSsid || 'configurar';
+    if (v) text('r16', R - 18 - tw('r16', v), ty, v, sel ? '#fff' : GREY);
+  });
+  footer('1 toque: descer · 2: abrir');
+}
+
+function drawRelay() {
+  fill(0, 0, W, H, '#fff');
+  const c = listBox(ROW_H, 4), R = c.cx + c.cw;
+  header(c);
+  const man = ui.rmode === 0;
+  let st = ui.want >= 0 ? '…' : ui.relay ? 'ligado' : 'desligado';
+  if (!man && ui.ev !== null) st += ' (' + fmt(ui.ev, ' °C') + ')';
+  const lab = ['Modo', 'Limite', 'Estado', 'Voltar'], val = [ui.rname, man ? '-' : ui.lim + ' °C', st, ''];
+  for (let i = 0; i < 4; i++) {
+    const y = HEAD_H + i * c.rh, sel = i === ui.rsel, bg = sel ? (ui.redit ? WARN : BLUE) : '#fff', ty = y + (c.rh - 20) / 2;
+    if (i > 0) fill(c.cx + 10, y, c.cw - 20, 1, LINE);
+    if (sel) fill(c.cx + 6, y + 4, c.cw - 12, c.rh - 7, bg);
+    text('b16', c.cx + 18, ty, lab[i], sel ? '#fff' : TEXT);
+    const f = i === 1 && ui.redit ? 'b16' : 'r16';
+    if (val[i]) text(f, R - 18 - tw(f, val[i]), ty, val[i], sel ? '#fff' : GREY);
+  }
+  const hint = ui.redit ? '1 toque: próximo · 2: ok' : ui.rsel === 0 ? '1 toque: descer · 2: trocar'
+    : ui.rsel === 1 ? '1 toque: descer · 2: ajustar'
+    : ui.rsel === 2 ? (man ? '1 toque: descer · 2: ligar/desl.' : 'automático pelo modo') : '1 toque: descer · 2: voltar';
+  footer(hint);
+}
+
+function drawLogo() {
+  fill(0, 0, W, H, '#000');
+  const x = (W - 196) / 2, y = (H - 120) / 2;
+  fill(x, y, 196, 120, BLUE);
+  g.font = '700 62px Adv'; const m = g.measureText('ISSO');
+  const iw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, ih = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+  g.fillText('ISSO', x + (196 - iw) / 2 + m.actualBoundingBoxLeft, y + (120 - ih) / 2 + m.actualBoundingBoxAscent);
+}
+
+function drawCheck() {
+  fill(0, 0, W, H, '#000');
+  const bw = 160, bh = 8, bx = (W - bw) / 2, by = (H - bh) / 2;
+  fill(bx, by, bw, bh, '#373737'); fill(bx, by, Math.floor(bw * ui.ck / ui.nck), bh, '#fff');
+  const p = Math.floor(ui.ck * 100 / ui.nck) + '%';
+  text('b16', (W - tw('b16', p)) / 2, by + 16, p, '#fff');
+  if (ui.ckfail) { const m = 'Falha: ' + ui.ckfail; text('r16', (W - tw('r16', m)) / 2, by + 40, m, FAIL); }
+}
+
+function drawView() {
+  hit = null;
+  g.clearRect(0, 0, W, H);
+  const rgbOnly = ui.mode === 1, n = nums, { ix, iy, iw, ih } = viewBox(), R = ix + iw, mid = ix + iw / 2;
+  /* bars as big as the room above and below the picture allows (a phone held upright), up to 1.8x */
+  const k = Math.max(1, Math.min(1.3, (H - ih) / (2 * BAR_H))), lw = iw / k;
+  /* top bar, right above the picture: the centre temperature, large; the relay's dot after it */
+  g.save(); g.translate(ix, iy - BAR_H * k); g.scale(k, k);
+  const sc = !rgbOnly && n ? fmt(n.tc, '°C') : '';
+  let f = 'b24', cw = sc ? tw(f, sc) : -20;
+  if (cw > lw - 40) { f = 'b16'; cw = tw(f, sc); }
+  if (sc) text(f, (lw - cw) / 2, f === 'b24' ? 0 : 4, sc, '#fff');
+  if (ui.relay) disc((lw + cw) / 2 + 10, BAR_H / 2, 4, OK);
+  g.restore();
+  /* crosshair: white on a dark outline, open centre */
+  const cx = Math.round(mid), cy = Math.round(iy + ih / 2);
+  g.fillStyle = '#000';
+  for (const [x, y, w, h] of [[cx - 9, cy - 1, 7, 3], [cx + 3, cy - 1, 7, 3], [cx - 1, cy - 9, 3, 7], [cx - 1, cy + 3, 3, 7]]) g.fillRect(x, y, w, h);
+  g.fillStyle = '#fff';
+  for (const [x, y, w, h] of [[cx - 9, cy, 7, 1], [cx + 3, cy, 7, 1], [cx, cy - 9, 1, 7], [cx, cy + 3, 1, 7]]) g.fillRect(x, y, w, h);
+  /* the components the AI named (on the XIAO), each boxed at its size with its name: on the thermal
+   * grid in thermal and fusion, on the photo's own place in the RGB view */
+  if (iaComp.length) {
+    g.save(); g.beginPath(); g.rect(ix, iy, iw, ih); g.clip();
+    for (const c of iaComp) {
+      let x, y, w, h;
+      if (rgbOnly) {
+        const r = rgbBox;
+        x = ix + (r.left + c.x0 / c.W * r.w) * iw; y = iy + (r.top + c.y0 / c.H * r.h) * ih;
+        w = (c.x1 - c.x0) / c.W * r.w * iw; h = (c.y1 - c.y0) / c.H * r.h * ih;
+      } else if (c.termica) {
+        x = ix + c.termica.x * iw / 80; y = iy + c.termica.y * ih / 62; w = c.termica.w * iw / 80; h = c.termica.h * ih / 62;
+      } else continue;
+      const named = c.nivel === 'exato' || c.nivel === 'grupo';
+      const col = c.nivel === 'exato' ? '#3ddc84' : c.nivel === 'grupo' ? '#36c9ff' : '#ff9f1a';
+      g.setLineDash(named ? [] : [6, 4]);
+      g.lineWidth = 4.5; g.strokeStyle = '#000'; g.strokeRect(x, y, w, h);
+      g.lineWidth = 2.5; g.strokeStyle = col; g.strokeRect(x, y, w, h);
+      g.setLineDash([]);
+      const s = (named ? c.nome.replace(/^G:/, '').replace(/_/g, ' ') : '?') + (c.max != null ? ' ' + fmt(c.max, '°') : '');
+      const inside = y - 18 < iy && y + h + 20 > iy + ih;         /* no room above or below: inside its top */
+      const ty = y - 18 >= iy ? y - 18 : inside ? y + 3 : y + h + 2, tx = Math.max(ix + 2, Math.min(x + (inside ? 3 : 0), R - 4 - tw('r16', s)));
+      text('r16', tx + 1, ty + 1, s, '#000');
+      text('r16', tx, ty, s, col);
+    }
+    g.restore();
+  }
+  /* colour scale at the picture's right edge, hot at the top, its ends written beside it */
+  if (!rgbOnly && n) {
+    const bx0 = R - 13, bx1 = R - 5, by0 = iy + 22, by1 = iy + ih - 22;
+    fill(bx0 - 1, by0 - 1, bx1 - bx0 + 2, by1 - by0 + 2, '#000');
+    const gr = g.createLinearGradient(0, by1, 0, by0);
+    for (const s of STOPS) gr.addColorStop(s[0], `rgb(${s[1]},${s[2]},${s[3]})`);
+    g.fillStyle = gr; g.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
+    const s1 = fmt(n.hi, '°'), s2 = fmt(n.lo, '°');
+    text('r16', R - 6 - tw('r16', s1), iy + 3, s1, '#fff');
+    text('r16', R - 6 - tw('r16', s2), iy + ih - 20, s2, '#fff');
+  }
+  /* bottom bar, right below the picture: maximum on the left, the view's name, minimum on the right */
+  g.save(); g.translate(ix, iy + ih); g.scale(k, k);
+  const name = rgbOnly ? 'RGB' : ui.mode === 2 ? 'FUSÃO' : 'TÉRMICA';
+  if (rgbOnly || !n) {
+    text('r16', (lw - tw('r16', name)) / 2, 4, name, BARGREY);
+  } else {
+    const bmx = fmt(n.tmax, '°'), bmn = fmt(n.tmin, '°'), w1 = tw('b16', bmx), w2 = tw('b16', bmn);
+    g.fillStyle = '#ff5a4a'; g.beginPath(); g.moveTo(12.5, 10); g.lineTo(19, 17); g.lineTo(6, 17); g.fill();
+    text('b16', 22, 4, bmx, '#fff');
+    const tx = lw - 16 - w2;
+    g.fillStyle = '#5aa8ff'; g.beginPath(); g.moveTo(tx - 6, 10); g.lineTo(tx + 7, 10); g.lineTo(tx + .5, 17); g.fill();
+    text('b16', lw - 6 - w2, 4, bmn, '#fff');
+    const wn = tw('r16', name), left = 22 + w1 + 6, right = lw - 24 - w2;
+    if (wn <= right - left) text('r16', left + (right - left - wn) / 2, 4, name, BARGREY);
+  }
+  g.restore();
+}
+
+function draw() {
+  if (!dirty || !ui) return;
+  dirty = false; hit = null; wifiBtn = null;
+  g.setTransform(unit, 0, 0, unit, 0, 0);
+  area.style.visibility = ui.st === 'view' ? 'visible' : 'hidden';
+  if (ui.st === 'menu') drawMenu();
+  else if (ui.st === 'relay') drawRelay();
+  else if (ui.st === 'logo') drawLogo();
+  else if (ui.st === 'check') drawCheck();
+  else drawView();
+}
+(function loop() { draw(); requestAnimationFrame(loop); })();
+
+/* ---------------------------------------------------------------- thermal picture
+ * 80 x 62 colour indices from the display's own processing, enlarged with its sharp cubic
+ * (Keys, a = -0.75), here 6x instead of 3x so it stays sharp on a big screen. */
+const TW = 80, TH = 62, K = 6, OW = TW * K, OH = TH * K;
+function keys(t) {
+  t = Math.abs(t); const a = -0.75;
+  return t <= 1 ? ((a + 2) * t - (a + 3)) * t * t + 1 : t < 2 ? ((a * t - 5 * a) * t + 8 * a) * t - 4 * a : 0;
+}
+function taps(n, len) {
+  const idx = new Int16Array(n * 4), w = new Float32Array(n * 4);
+  for (let o = 0; o < n; o++) {
+    const s = (o + .5) / K - .5, b = Math.floor(s);
+    for (let j = 0; j < 4; j++) { idx[o * 4 + j] = Math.min(len - 1, Math.max(0, b - 1 + j)); w[o * 4 + j] = keys(s - (b - 1 + j)); }
+  }
+  return [idx, w];
+}
+const [XI, XW] = taps(OW, TW), [YI, YW] = taps(OH, TH);
+const rowTmp = new Float32Array(TH * OW), img = tg.createImageData(OW, OH);
+function paintThermal(px) {
+  for (let y = 0; y < TH; y++)
+    for (let x = 0; x < OW; x++) {
+      let v = 0; const r = y * TW;
+      for (let j = 0; j < 4; j++) v += XW[x * 4 + j] * px[r + XI[x * 4 + j]];
+      rowTmp[y * OW + x] = v;
+    }
+  const d = img.data;
+  for (let y = 0; y < OH; y++)
+    for (let x = 0; x < OW; x++) {
+      let v = 0;
+      for (let j = 0; j < 4; j++) v += YW[y * 4 + j] * rowTmp[YI[y * 4 + j] * OW + x];
+      const i = (v < 0 ? 0 : v > 255 ? 255 : v | 0) * 3, o = (y * OW + x) * 4;
+      d[o] = LUT[i]; d[o + 1] = LUT[i + 1]; d[o + 2] = LUT[i + 2]; d[o + 3] = 255;
+    }
+  tg.putImageData(img, 0, 0);
+}
+
+function thermalFrame(b) {
+  const f = new Float32Array(b.slice(0, 20));
+  nums = { tmax: f[0], tmin: f[1], tc: f[2], lo: f[3], hi: f[4] };
+  paintThermal(new Uint8Array(b, 20, TW * TH));
+  dirty = true;
+}
+/* packed thermal ('Z'): 20-byte header + deflate of the differences from the left (first column: above) */
+let unpacking = false;
+async function packedFrame(bytes) {
+  if (unpacking) return;                           /* still on the last one: this one is dropped */
+  unpacking = true;
+  try {
+    const ds = new Blob([bytes.subarray(20)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const d = new Uint8Array(await new Response(ds).arrayBuffer());
+    const out = new Uint8Array(20 + TW * TH);
+    out.set(bytes.subarray(0, 20));
+    for (let y = 0; y < TH; y++)
+      for (let x = 0; x < TW; x++) {
+        const i = y * TW + x, ref = x ? out[20 + i - 1] : y ? out[20 + i - TW] : 0;
+        out[20 + i] = (d[i] + ref) & 255;
+      }
+    thermalFrame(out.buffer);
+  } catch (e) {}
+  unpacking = false;
+}
+let rgbUrl = null;
+function rgbFrame(bytes) {
+  const u = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' }));
+  const old = rgbUrl; rgbUrl = u;
+  rgb.src = u;
+  if (old) setTimeout(() => URL.revokeObjectURL(old), 1000);
+}
+
+/* ---------------------------------------------------------------- live pictures
+ * One connection to :81/vivo carries the newest thermal frames and RGB JPEGs as they come
+ * (no request per frame). If the camera is busy with two other pages, poll /termo instead. */
+let liveOn = false, liveOk = true, liveAbort = null;
+function liveWant() {
+  if (!ui || ui.st !== 'view' || document.hidden) return '';
+  return ui.mode === 0 ? 'T' : ui.mode === 1 ? 'R' : 'F';
+}
+async function liveLoop() {
+  for (;;) {
+    const m = liveWant();
+    if (!m || !liveOk) { await sleep(150); continue; }
+    const ac = new AbortController(); liveAbort = ac;
+    try {
+      const r = await fetch('http://' + location.hostname + ':81/vivo?m=' + m + '&t=' + Date.now(), { cache: 'no-store', signal: ac.signal });
+      if (r.status !== 200 || !r.body) { liveOk = false; setTimeout(() => { liveOk = true; }, 15000); continue; }
+      liveOn = true;
+      const rd = r.body.getReader();
+      let buf = new Uint8Array(0);
+      for (;;) {
+        const { value, done } = await rd.read();
+        if (done) break;
+        const nb = new Uint8Array(buf.length + value.length); nb.set(buf); nb.set(value, buf.length); buf = nb;
+        while (buf.length >= 5) {
+          const n = (buf[1] | buf[2] << 8 | buf[3] << 16 | buf[4] << 24) >>> 0;
+          if (buf.length < 5 + n) break;
+          const body = buf.slice(5, 5 + n), type = buf[0];
+          buf = buf.slice(5 + n);
+          if (type === 84 && m !== 'R') thermalFrame(body.buffer);
+          else if (type === 90 && m !== 'R') packedFrame(body);
+          else if (type === 74 && m !== 'T') rgbFrame(body);
+        }
+        if (liveWant() !== m) { ac.abort(); break; }
+      }
+    } catch (e) { await sleep(300); }
+    liveOn = false;
+  }
+}
+function liveStop() { if (liveAbort) liveAbort.abort(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { liveStop(); rgb.removeAttribute('src'); } else layers(); });
+
+let tseq = 0;
+async function thermalLoop() {             /* fallback: one request per frame */
+  for (;;) {
+    if (!(ui && ui.st === 'view' && ui.mode !== 1) || document.hidden || liveOk) { await sleep(200); continue; }
+    try {
+      const r = await fetch('/termo?s=' + tseq, { cache: 'no-store' });
+      if (r.status === 200) {
+        tseq = r.headers.get('X-Seq') || 0;
+        const b = await r.arrayBuffer(), f = new Float32Array(b.slice(0, 20));
+        nums = { tmax: f[0], tmin: f[1], tc: f[2], lo: f[3], hi: f[4] };
+        paintThermal(new Uint8Array(b, 20, TW * TH));
+        dirty = true;
+      } else await sleep(60);
+    } catch (e) { await sleep(800); }
+  }
+}
+
+/* ---------------------------------------------------------------- RGB (the XIAO's camera, over the UART)
+ * placed as makeMap(): zoom, distance (parallax), offsets, always covering the area */
+let rgbBox = { left: 0, top: 0, w: 1, h: 1 };   /* where the RGB lies in the picture area (fractions) */
+function placeRgb() {
+  const w0 = rgb.naturalWidth, h0 = rgb.naturalHeight;
+  if (!w0 || !h0) return;
+  const [zoom, dist, dx, dy, base] = cal;
+  const vfov = 2 * Math.atan(Math.tan(22.5 * Math.PI / 180) * TH / TW) * 180 / Math.PI;
+  const d = Math.max(dist, .05), par = Math.atan(base / 1000 / d) * 180 / Math.PI / (vfov / TH), sy = par + dy;
+  let w = zoom, h = zoom * (h0 / w0) * TW / TH, left = .5 - w / 2 - dx / TW, top = .5 - h / 2 - sy / TH;
+  if (!(ui && ui.mode === 2)) {                    /* RGB alone fills the area; fusion stays where it lines up */
+    let grow = 1; if (w < 1) grow = 1 / w; if (h * grow < 1) grow = 1 / h;
+    if (grow > 1) { const cx = left + w / 2, cy = top + h / 2; w *= grow; h *= grow; left = cx - w / 2; top = cy - h / 2; }
+    if (left > 0) left = 0; if (left + w < 1) left = 1 - w; if (top > 0) top = 0; if (top + h < 1) top = 1 - h;
+  }
+  Object.assign(rgb.style, { left: left * 100 + '%', top: top * 100 + '%', width: w * 100 + '%', height: h * 100 + '%' });
+  if (left !== rgbBox.left || top !== rgbBox.top || w !== rgbBox.w || h !== rgbBox.h) { rgbBox = { left, top, w, h }; dirty = true; }
+}
+rgb.onload = placeRgb;
+rgb.onerror = () => { rgb.removeAttribute('src'); setTimeout(layers, 1500); };
+function layers() {
+  const view = ui && ui.st === 'view', m = ui ? ui.mode : 0, wantRgb = view && m !== 0;
+  if (wantRgb && !liveOk && !document.hidden && !rgb.getAttribute('src')) rgb.src = 'http://' + location.hostname + ':81/stream?t=' + Date.now();
+  if (liveWant() === '') liveStop();
+  if (!wantRgb && rgb.getAttribute('src')) rgb.removeAttribute('src');
+  rgb.style.display = wantRgb ? 'block' : 'none';
+  thc.style.display = view && m !== 1 ? 'block' : 'none';
+  /* fusion: the RGB at half over the whole thermal (as blend()); where it does not reach, thermal alone */
+  rgb.style.zIndex = m === 2 ? 1 : 0;
+  rgb.style.opacity = m === 2 ? .5 : 1;
+  placeRgb();
+}
+
+/* ---------------------------------------------------------------- state */
+async function uiLoop() {
+  for (;;) {
+    if (document.hidden) { await sleep(1000); continue; }      /* a tab in the background asks nothing */
+    try {
+      const s = await (await fetch('/ui', { cache: 'no-store' })).json();
+      if (JSON.stringify(s) !== JSON.stringify(ui)) {
+        if (!ui || s.mode !== ui.mode || s.st !== ui.st) {   /* another screen: no old picture on it */
+          nums = null;
+          tg.clearRect(0, 0, OW, OH);
+        }
+        ui = s; dirty = true; layers();
+      }
+      net.textContent = '';
+    } catch (e) { net.textContent = 'sem conexão com a câmera…'; await sleep(700); }
+    await sleep(250);
+  }
+}
+async function calLoop() {
+  for (;;) {
+    if (document.hidden) { await sleep(1000); continue; }
+    try {
+      const s = await (await fetch('/status', { cache: 'no-store' })).json();
+      const p = (s.tcal || s.cal || '').split(',').map(parseFloat);
+      if (p.length >= 4 && p.every(isFinite)) { cal = [p[0], p[1], p[2], p[3], p[4] ?? 20]; placeRgb(); }
+      if ((s.ssid || '') !== staSsid) { staSsid = s.ssid || ''; dirty = true; }
+    } catch (e) {}
+    await sleep(5000);
+  }
+}
+
+/* the AI's last analysis (XIAO only; elsewhere /ia does not exist and nothing is drawn):
+ * named ones green (exact) or cyan (group), the unnamed orange "?", only while it is recent */
+let iaComp = [], iaKey = '';
+async function iaLoop() {
+  for (;;) {
+    if (document.hidden) { await sleep(1000); continue; }
+    let list = [];
+    try {
+      const r = await fetch('/ia', { cache: 'no-store' });
+      if (r.status === 404) return;
+      const s = await r.json(), age = s.hora < 0 ? 1e12 : s.agora - s.hora;
+      if (age <= Math.max(120000, s.auto ? 2000 * s.intervalo : 0))
+        list = (s.componentes || []).filter(c => s.largura > 0 && s.altura > 0)
+          .map(c => Object.assign({}, c, { W: s.largura, H: s.altura }));
+    } catch (e) {}
+    const k = JSON.stringify(list);
+    if (k !== iaKey) { iaKey = k; iaComp = list; dirty = true; }
+    await sleep(3000);
+  }
+}
+
+/* a touch: the row under it, sent as the same row on the display (the display decides what it does) */
+ov.addEventListener('click', e => {
+  if (!ui) return;
+  const ux = e.clientX / U, uy = e.clientY / U;
+  if (wifiBtn && ux >= wifiBtn.x0 && ux <= wifiBtn.x1 && uy >= wifiBtn.y0 && uy <= wifiBtn.y1) { openWifi(); return; }
+  let q = null;
+  if (ui.st === 'view') q = 'x=120&y=120';
+  else if (hit) {
+    const y = e.clientY / U, i = Math.floor((y - hit.y0) / hit.rh);
+    if (ui.st === 'menu' && i === 5) { openWifi(); return; }
+    if (y >= hit.y0 && i < hit.n) q = 'x=120&y=' + Math.floor(HEAD_H + i * hit.devRow + hit.devRow / 2);
+  }
+  if (q) fetch('/toque?' + q, { cache: 'no-store' }).catch(() => {});
+});
+
+/* ---------------------------------------------------------------- Wi-Fi screen
+ * The camera's network on the router (the station): what it is on now, the networks
+ * around, and a password. Saving restarts the camera; it then joins that network. */
+const wf = $('wf'), wfl = $('wfl'), wff = $('wff');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const bars = r => r >= -60 ? 'forte' : r >= -72 ? 'bom' : 'fraco';
+let wfSel = null;
+function wfRow(html, cls, onclick) {
+  const d = document.createElement('div'); d.className = 'row' + (cls ? ' ' + cls : ''); d.innerHTML = html;
+  if (onclick) d.onclick = onclick; wfl.appendChild(d); return d;
+}
+function wfMsg(t, cls) { const d = document.createElement('div'); d.className = 'msg' + (cls ? ' ' + cls : ''); d.textContent = t; wfl.appendChild(d); return d; }
+async function openWifi() {
+  wf.classList.add('on'); wfSel = null;
+  wfl.innerHTML = ''; wff.textContent = 'procurando redes…';
+  let st = null;
+  try { st = await (await fetch('/status', { cache: 'no-store' })).json(); } catch (e) {}
+  wfl.innerHTML = '';
+  wfRow('<b>Rede</b><i>' + (st && st.ssid ? esc(st.ssid) + (st.ip ? ' · ' + esc(st.ip) : ' · sem conexão') : 'nenhuma rede') + '</i>', 'cur');
+  wfRow('<b>Voltar</b><i></i>', '', closeWifi);
+  const wait = wfMsg('procurando redes…');
+  let list = [];
+  try { list = await (await fetch('/redes', { cache: 'no-store' })).json(); } catch (e) {}
+  wait.remove();
+  if (!list.length) wfMsg('nenhuma rede encontrada (toque em Wi-Fi de novo para repetir)');
+  list.forEach(n => {
+    const row = wfRow('<b>' + esc(n.s) + '</b><i>' + bars(n.r) + (n.a ? ' · senha' : ' · aberta') + '</i>', '', () => pick(n, row));
+  });
+  wff.textContent = 'toque numa rede';
+}
+function closeWifi() { wf.classList.remove('on'); dirty = true; }
+function pick(n, row) {
+  wfl.querySelectorAll('.row.sel').forEach(r => r.classList.remove('sel'));
+  wfl.querySelectorAll('.pw').forEach(p => p.remove());
+  row.classList.add('sel'); wfSel = n;
+  const p = document.createElement('div'); p.className = 'pw';
+  p.innerHTML = (n.a ? '<input type="password" placeholder="senha" autocomplete="current-password">' : '') + '<button>Conectar</button>';
+  row.after(p);
+  const inp = p.querySelector('input'), btn = p.querySelector('button');
+  if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') btn.click(); }; }
+  btn.onclick = () => save(n, inp ? inp.value : '', p);
+}
+async function save(n, pass, p) {
+  p.querySelectorAll('.msg').forEach(m => m.remove());
+  if (n.a && pass.length < 8) { p.after(wfMsg('a senha tem pelo menos 8 caracteres', 'err')); return; }
+  let ok = false;
+  try {
+    const r = await fetch('/wifi', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                     body: 'ssid=' + encodeURIComponent(n.s) + '&pass=' + encodeURIComponent(pass) });
+    ok = r.ok;
+  } catch (e) {}
+  wfl.innerHTML = '';
+  if (!ok) { wfMsg('não foi possível salvar, tente de novo', 'err'); wfRow('<b>Voltar</b><i></i>', '', closeWifi); return; }
+  wff.textContent = 'a câmera está reiniciando…';
+  const m = wfMsg('Salvo. A câmera reinicia e entra em "' + n.s + '"…', 'ok');
+  /* the camera's own network (192.168.4.1) comes back after the restart: wait there for its new address */
+  for (let i = 0; i < 25; i++) {
+    await sleep(2000);
+    try {
+      const st = await (await fetch('/status', { cache: 'no-store' })).json();
+      if (st.ssid === n.s && st.ip) {
+        m.textContent = 'Conectada em "' + n.s + '". Nessa rede, o app abre em http://' + st.ip + '/';
+        wff.textContent = 'pronto'; wfRow('<b>Voltar</b><i></i>', '', closeWifi); return;
+      }
+    } catch (e) {}
+  }
+  m.textContent = 'A câmera reiniciou. Se não entrou em "' + n.s + '" (senha errada?), abra o app pela rede WSThermal em http://192.168.4.1/ e tente de novo.';
+  wff.textContent = ''; wfRow('<b>Voltar</b><i></i>', '', closeWifi);
+}
+
+fit();
+Promise.all([document.fonts.load('400 16px Adv'), document.fonts.load('700 16px Adv')]).finally(() => { dirty = true; });
+uiLoop(); thermalLoop(); calLoop(); liveLoop(); iaLoop();
+</script>
+
+<div id="nvlog" style="position:fixed;inset:0;z-index:99;background:#0b0d10;color:#eee;display:flex;align-items:center;justify-content:center;font:16px system-ui,sans-serif">
+ <form id="nvf" style="width:min(92vw,360px);display:grid;gap:10px">
+  <b style="font-size:20px">Câmera térmica · nuvem</b>
+  <input id="nvh" placeholder="endereço do broker (….hivemq.cloud)" autocomplete="off" style="font-size:16px;padding:10px">
+  <input id="nvu" placeholder="usuário" autocomplete="username" style="font-size:16px;padding:10px">
+  <input id="nvp" type="password" placeholder="senha" autocomplete="current-password" style="font-size:16px;padding:10px">
+  <label style="font-size:14px"><input id="nvr" type="checkbox"> lembrar neste navegador</label>
+  <button style="font-size:16px;padding:12px;background:#ffc400;border:0;font-weight:700">Conectar</button>
+  <i id="nvst" style="font-size:14px;color:#aaa"></i>
+ </form>
+</div>
+<div id="nvb" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:98;background:#000c;color:#ffc400;font:14px system-ui,sans-serif;text-align:center;padding:6px"></div>
+<script>
+{
+  const g = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const $n = i => document.getElementById(i);
+  $n('nvh').value = g('nv_host'); $n('nvu').value = g('nv_user'); $n('nvp').value = g('nv_pass'); $n('nvr').checked = !!g('nv_pass');
+  $n('nvf').onsubmit = e => {
+    e.preventDefault();
+    const h = $n('nvh').value.trim().replace(/^\w+:\/\//, '').replace(/[:/].*$/, ''), u = $n('nvu').value.trim(), p = $n('nvp').value;
+    try {
+      localStorage.setItem('nv_host', h); localStorage.setItem('nv_user', u);
+      if ($n('nvr').checked) localStorage.setItem('nv_pass', p); else localStorage.removeItem('nv_pass');
+    } catch (e) {}
+    nvConnect(h, u, p);
+  };
+  if (g('nv_host') && g('nv_user') && g('nv_pass')) nvConnect(g('nv_host'), g('nv_user'), g('nv_pass'));
+}
+</script>
+</body>
+</html>
