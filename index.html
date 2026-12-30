@@ -119,13 +119,14 @@ function nvConnect(host, user, pass) {
     if (!t.startsWith(NV.base + '/')) return;
     const k = t.slice(NV.base.length + 1);
     if (k === 'termica') nvRec(84, p);
+    else if (k === 'termicaz') nvRec(90, p);
     else if (k === 'foto') nvRec(74, p);
     else if (k === 'ui') NV.ui = new TextDecoder().decode(p);
     else if (k === 'status') NV.status = new TextDecoder().decode(p);
     else if (k === 'ia') NV.ia = new TextDecoder().decode(p);
   });
 }
-function nvSub() { ['ui', 'status', 'ia', 'termica', 'foto'].forEach(k => NV.cli.subscribe(NV.base + '/' + k, { qos: 0 })); nvPub('ver'); }
+function nvSub() { ['ui', 'status', 'ia', 'termica', 'termicaz', 'foto'].forEach(k => NV.cli.subscribe(NV.base + '/' + k, { qos: 0 })); nvPub('ver'); }
 function nvBadge(t) { const b = document.getElementById('nvb'); b.textContent = t; b.style.display = t ? 'block' : 'none'; }
 setInterval(() => { if (NV.base && NV.last && Date.now() - NV.last > 8000) nvBadge('sem notícias da câmera há ' + Math.round((Date.now() - NV.last) / 1000) + ' s'); else if (NV.base && NV.last) nvBadge(''); }, 1000);
 </script>
