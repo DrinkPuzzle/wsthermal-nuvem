@@ -57,6 +57,8 @@
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 /* ---- cloud transport: the app's fetch() answered from MQTT */
+/* the picture turned 90 degrees to the right unless this browser chose otherwise (button "girar") */
+window.ROT_START = (() => { try { return localStorage.getItem('nv_rot') !== '0'; } catch (e) { return true; } })();
 const NV = { cli: null, base: '', ui: null, status: null, ia: null, streams: new Set(), last: 0 };
 const realFetch = window.fetch.bind(window);
 function nvRec(type, u8) {
@@ -155,6 +157,9 @@ for (let i = 0; i < 256; i++) {
 }
 
 let ui = null, nums = null, cal = [1, 1, -1, 11, 20], dirty = true;
+/* ROT 1: the picture turned 90 degrees to the right (the camera on its side). Off here; the
+ * cloud page (xiao_rgb/tools/gen_nuvem.py) sets window.ROT_START and has a button for it. */
+let ROT = window.ROT_START ? 1 : 0;
 
 /* ---------------------------------------------------------------- size: the whole window, laid out for it
  * U = CSS pixels per display unit. A phone gets the display's width across its screen; a
@@ -176,12 +181,21 @@ addEventListener('resize', fit);
 
 /* the picture keeps the display's 240:186 (80:62), as big as fits between its two bars */
 function viewBox() {
+  if (ROT) {                                         /* upright: 186:240, as tall as fits */
+    let ih = Math.min(H - 2 * BAR_H, 420), iw = ih * IMG_H / S;
+    if (iw > W) { iw = W; ih = iw * S / IMG_H; }
+    return { ix: (W - iw) / 2, iy: (H - ih) / 2, iw, ih };
+  }
   const ih = Math.min(H - 2 * BAR_H, W * IMG_H / S, 330), iw = ih * S / IMG_H;   /* at most ~500 px tall on a PC */
   return { ix: (W - iw) / 2, iy: (H - ih) / 2, iw, ih };
 }
 function placeArea() {
   const b = viewBox();
-  Object.assign(area.style, { left: b.ix * U + 'px', top: b.iy * U + 'px', width: b.iw * U + 'px', height: b.ih * U + 'px' });
+  if (ROT)   /* the same landscape area, turned about its centre */
+    Object.assign(area.style, { left: (b.ix + b.iw / 2 - b.ih / 2) * U + 'px', top: (b.iy + b.ih / 2 - b.iw / 2) * U + 'px',
+                                width: b.ih * U + 'px', height: b.iw * U + 'px', transform: 'rotate(90deg)' });
+  else
+    Object.assign(area.style, { left: b.ix * U + 'px', top: b.iy * U + 'px', width: b.iw * U + 'px', height: b.ih * U + 'px', transform: '' });
   placeRgb();
 }
 /* list screens: a column (the display's width on a phone, wider on a PC), rows stretched to the height */
@@ -330,14 +344,16 @@ function drawView() {
   if (iaComp.length) {
     g.save(); g.beginPath(); g.rect(ix, iy, iw, ih); g.clip();
     for (const c of iaComp) {
-      let x, y, w, h;
+      let nx, ny, nw, nh;                            /* in the landscape picture, 0..1 */
       if (rgbOnly) {
         const r = rgbBox;
-        x = ix + (r.left + c.x0 / c.W * r.w) * iw; y = iy + (r.top + c.y0 / c.H * r.h) * ih;
-        w = (c.x1 - c.x0) / c.W * r.w * iw; h = (c.y1 - c.y0) / c.H * r.h * ih;
+        nx = r.left + c.x0 / c.W * r.w; ny = r.top + c.y0 / c.H * r.h;
+        nw = (c.x1 - c.x0) / c.W * r.w; nh = (c.y1 - c.y0) / c.H * r.h;
       } else if (c.termica) {
-        x = ix + c.termica.x * iw / 80; y = iy + c.termica.y * ih / 62; w = c.termica.w * iw / 80; h = c.termica.h * ih / 62;
+        nx = c.termica.x / 80; ny = c.termica.y / 62; nw = c.termica.w / 80; nh = c.termica.h / 62;
       } else continue;
+      if (ROT) [nx, ny, nw, nh] = [1 - ny - nh, nx, nh, nw];   /* turned 90 degrees to the right */
+      const x = ix + nx * iw, y = iy + ny * ih, w = nw * iw, h = nh * ih;
       const named = c.nivel === 'exato' || c.nivel === 'grupo';
       const col = c.nivel === 'exato' ? '#3ddc84' : c.nivel === 'grupo' ? '#36c9ff' : '#ff9f1a';
       g.setLineDash(named ? [] : [6, 4]);
@@ -707,6 +723,7 @@ uiLoop(); thermalLoop(); calLoop(); liveLoop(); iaLoop();
   <i id="nvst" style="font-size:14px;color:#aaa"></i>
  </form>
 </div>
+<button id="nvrot" title="girar a imagem 90°" style="position:fixed;left:8px;top:8px;z-index:97;font:600 14px system-ui,sans-serif;padding:8px 12px;background:#000a;color:#fff;border:1px solid #fff6;border-radius:6px;cursor:pointer">↻ girar</button>
 <div id="nvb" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:98;background:#000c;color:#ffc400;font:14px system-ui,sans-serif;text-align:center;padding:6px"></div>
 <script>
 {
@@ -721,6 +738,10 @@ uiLoop(); thermalLoop(); calLoop(); liveLoop(); iaLoop();
       if ($n('nvr').checked) localStorage.setItem('nv_pass', p); else localStorage.removeItem('nv_pass');
     } catch (e) {}
     nvConnect(h, u, p);
+  };
+  $n('nvrot').onclick = () => {
+    ROT = ROT ? 0 : 1; dirty = true; fit();
+    try { localStorage.setItem('nv_rot', ROT ? '1' : '0'); } catch (e) {}
   };
   if (g('nv_host') && g('nv_user') && g('nv_pass')) nvConnect(g('nv_host'), g('nv_user'), g('nv_pass'));
 }
