@@ -126,9 +126,36 @@ function nvConnect(host, user, pass) {
     else if (k === 'ui') NV.ui = new TextDecoder().decode(p);
     else if (k === 'status') NV.status = new TextDecoder().decode(p);
     else if (k === 'ia') NV.ia = new TextDecoder().decode(p);
+    else if (k === 'ota') { try { NV.ota = JSON.parse(new TextDecoder().decode(p)); nvOtaShow(); } catch (e) {} }
   });
 }
-function nvSub() { ['ui', 'status', 'ia', 'termica', 'termicaz', 'foto'].forEach(k => NV.cli.subscribe(NV.base + '/' + k, { qos: 0 })); nvPub('ver'); }
+function nvSub() { ['ui', 'status', 'ia', 'termica', 'termicaz', 'foto', 'ota'].forEach(k => NV.cli.subscribe(NV.base + '/' + k, { qos: 0 })); nvPub('ver'); }
+/* firmware updates: the .bin files are published next to this page (fw/), the camera downloads them */
+let nvSrv = null;
+async function nvOtaOpen() {
+  document.getElementById('nvota').style.display = 'flex';
+  try { nvSrv = await (await fetch('fw/versao.json', { cache: 'no-store' })).json(); } catch (e) { nvSrv = null; }
+  nvOtaShow();
+}
+function nvOtaShow() {
+  const o = NV.ota || {}, s = nvSrv || {}, $o = i => document.getElementById(i);
+  if (!$o('nvota')) return;
+  $o('nvox').textContent = 'atual: ' + (o.xiao || '…') + (s.xiao ? ' · no servidor: ' + s.xiao : '');
+  $o('nvow').textContent = 'atual: ' + (o.wave || '…') + (s.wave ? ' · no servidor: ' + s.wave : '');
+  let m = o.estado || '';
+  if (o.ocupado && o.total) m += ' ' + Math.round(100 * o.feito / o.total) + '%';
+  if (o.erro) m += ' — ' + o.erro;
+  $o('nvom').textContent = m;
+  $o('nvop').value = o.total ? o.feito / o.total : 0;
+  $o('nvobx').disabled = $o('nvobw').disabled = !!o.ocupado;
+}
+function nvOta(alvo) {
+  const quem = alvo === 'xiao' ? 'o XIAO' : 'a câmera térmica';
+  if (!document.getElementById('nvoc').checked) { document.getElementById('nvom').textContent = 'marque a confirmação antes'; return; }
+  nvPub('ota ' + alvo);
+  document.getElementById('nvom').textContent = 'pedido enviado: ' + quem + ' vai baixar o firmware do servidor…';
+  document.getElementById('nvoc').checked = false;
+}
 function nvBadge(t) { const b = document.getElementById('nvb'); b.textContent = t; b.style.display = t ? 'block' : 'none'; }
 setInterval(() => { if (NV.base && NV.last && Date.now() - NV.last > 8000) nvBadge('sem notícias da câmera há ' + Math.round((Date.now() - NV.last) / 1000) + ' s'); else if (NV.base && NV.last) nvBadge(''); }, 1000);
 </script>
@@ -726,6 +753,20 @@ uiLoop(); thermalLoop(); calLoop(); liveLoop(); iaLoop();
  </form>
 </div>
 <button id="nvrot" title="girar a imagem 90° para a direita" style="position:fixed;left:8px;top:8px;z-index:97;font:600 14px system-ui,sans-serif;padding:8px 12px;background:#000a;color:#fff;border:1px solid #fff6;border-radius:6px;cursor:pointer">↻ girar</button>
+<button id="nvotab" title="atualizar firmware" style="position:fixed;left:8px;top:52px;z-index:97;font:600 14px system-ui,sans-serif;padding:8px 12px;background:#000a;color:#fff;border:1px solid #fff6;border-radius:6px;cursor:pointer">⬆ atualizar</button>
+<div id="nvota" style="display:none;position:fixed;inset:0;z-index:99;background:#000d;align-items:center;justify-content:center;font:15px system-ui,sans-serif;color:#eee">
+ <div style="background:#1c1c1c;padding:18px;border-radius:10px;width:min(92vw,420px);display:grid;gap:10px">
+  <b style="font-size:19px">Atualizar firmware</b>
+  <div><b>XIAO</b> (RGB, IA, nuvem)<br><i id="nvox" style="font-style:normal;color:#aaa;font-size:13px"></i><br>
+   <button id="nvobx" style="margin-top:6px;font:600 15px system-ui;padding:9px 14px;background:#ffc400;border:0">Atualizar XIAO</button></div>
+  <div><b>Câmera térmica</b> (Waveshare, pelo XIAO)<br><i id="nvow" style="font-style:normal;color:#aaa;font-size:13px"></i><br>
+   <button id="nvobw" style="margin-top:6px;font:600 15px system-ui;padding:9px 14px;background:#ffc400;border:0">Atualizar térmica</button></div>
+  <label style="font-size:14px"><input id="nvoc" type="checkbox"> confirmo: a placa reinicia; se o firmware novo falhar, ela volta sozinha ao anterior</label>
+  <progress id="nvop" max="1" value="0" style="width:100%"></progress>
+  <i id="nvom" style="font-style:normal;color:#ffc400;font-size:14px;min-height:1.2em"></i>
+  <button id="nvoclose" style="font:600 15px system-ui;padding:9px;background:#333;color:#fff;border:0">Fechar</button>
+ </div>
+</div>
 <div id="nvb" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:98;background:#000c;color:#ffc400;font:14px system-ui,sans-serif;text-align:center;padding:6px"></div>
 <script>
 {
@@ -747,6 +788,10 @@ uiLoop(); thermalLoop(); calLoop(); liveLoop(); iaLoop();
     try { localStorage.setItem('nv_rot', String(ROT)); } catch (e) {}
   };
   $n('nvrot').textContent = '↻ girar · ' + ROT * 90 + '°';
+  $n('nvotab').onclick = nvOtaOpen;
+  $n('nvoclose').onclick = () => { $n('nvota').style.display = 'none'; };
+  $n('nvobx').onclick = () => nvOta('xiao');
+  $n('nvobw').onclick = () => nvOta('wave');
   if (g('nv_host') && g('nv_user') && g('nv_pass')) nvConnect(g('nv_host'), g('nv_user'), g('nv_pass'));
 }
 </script>
